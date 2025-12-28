@@ -1,0 +1,590 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSBPL | Om Shivam Buildcon | Premium Real Estate</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'scroll': 'scroll 40s linear infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .hero-mesh {
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #1e293b, #475569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .mask-gradient {
+            mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-white selection:bg-slate-900 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="bg-slate-900 text-white w-10 h-10 flex items-center justify-center rounded-lg group-hover:bg-blue-600 transition-colors duration-300">
+                        <span class="font-display font-bold text-xl tracking-tighter">OS</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-slate-900 tracking-tight leading-none">OSBPL</span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-medium">Buildcon Pvt Ltd</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Projects</a>
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">About</a>
+                    <a href="#testimonials" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Stories</a>
+                    <a href="#partners" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Partners</a>
+                </div>
+
+                <!-- CTA -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#contact" class="px-5 py-2.5 text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-full transition-all shadow-lg shadow-slate-900/20 flex items-center gap-2">
+                        <span>Enquire Now</span>
+                        <span class="iconify" data-icon="lucide:arrow-right" data-width="16" data-stroke-width="1.5"></span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-slate-900 p-2">
+                    <span class="iconify" data-icon="lucide:menu" data-width="24" data-stroke-width="1.5"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 hero-mesh overflow-hidden">
+        <!-- Background Accents -->
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="max-w-2xl opacity-0 animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700 backdrop-blur-sm mb-8">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        <span class="text-xs font-medium text-slate-300 tracking-wide uppercase">ISO 9001:2015 Certified</span>
+                    </div>
+
+                    <h1 class="font-display text-5xl lg:text-7xl font-semibold tracking-tight text-white leading-[1.1] mb-6">
+                        Crafting <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white">landmarks</span> for generations.
+                    </h1>
+
+                    <p class="text-lg text-slate-400 font-light mb-10 leading-relaxed max-w-lg">
+                        Experience the grandeur of premium living in Nagpur. Over 24 lakh sq.ft. delivered with integrity, innovation, and trust since 2004.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#projects" class="px-8 py-4 text-sm font-medium text-slate-900 bg-white hover:bg-slate-100 rounded-full transition-all flex items-center justify-center gap-2">
+                            Explore Projects
+                            <span class="iconify" data-icon="lucide:arrow-down-right" data-width="18" data-stroke-width="1.5"></span>
+                        </a>
+                        <button class="px-8 py-4 text-sm font-medium text-white border border-slate-700 hover:bg-slate-800 rounded-full transition-all flex items-center justify-center gap-2">
+                            <span class="iconify" data-icon="lucide:play-circle" data-width="18" data-stroke-width="1.5"></span>
+                            Watch Showreel
+                        </button>
+                    </div>
+
+                    <div class="mt-16 pt-8 border-t border-slate-800 grid grid-cols-3 gap-8">
+                        <div>
+                            <div class="text-3xl font-display font-semibold text-white tracking-tight">20+</div>
+                            <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Years Legacy</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-display font-semibold text-white tracking-tight">1k+</div>
+                            <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Happy Families</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-display font-semibold text-white tracking-tight">24L</div>
+                            <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Sq. Ft. Built</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative hidden lg:block h-[600px] w-full opacity-0 animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 border border-slate-700/50">
+                        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="Luxury Interior" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700">
+
+                        <!-- Floating Card -->
+                        <div class="absolute bottom-8 left-8 right-8 bg-slate-900/90 backdrop-blur-md p-6 rounded-xl border border-slate-700">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-white font-display font-medium text-lg">Shiv Kailasa</h3>
+                                    <p class="text-slate-400 text-sm">MIHAN, Nagpur</p>
+                                </div>
+                                <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-1 rounded border border-blue-500/30">Selling Fast</span>
+                            </div>
+                            <div class="mt-4 flex items-center gap-4 text-slate-300 text-xs">
+                                <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:bed-double" data-width="14"></span> 2, 3 &amp; 4 BHK</span>
+                                <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:maximize" data-width="14"></span> 1400-2800 Sq.Ft</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Infinite Scroll -->
+    <section class="py-10 border-b border-slate-100 bg-white" id="partners">
+        <div class="max-w-7xl mx-auto px-6 mb-6 text-center">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-widest">Trusted by industry leaders</p>
+        </div>
+        <div class="relative flex overflow-x-hidden mask-gradient group">
+            <div class="animate-scroll py-4 whitespace-nowrap flex items-center gap-16 group-hover:paused">
+                <!-- Logos (Using Text/Icon styling for placeholder as images weren't provided) -->
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:building-2" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">HDFC</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:landmark" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">SBI Home</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:box" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">UltraTech</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:zap" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">Polycab</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:droplets" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">AsianPaints</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:key" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">Godrej</span>
+                </div>
+                <!-- Duplicate for infinite loop -->
+                 <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:building-2" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">HDFC</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:landmark" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">SBI Home</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:box" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">UltraTech</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="iconify" data-icon="lucide:zap" data-width="24"></span>
+                    <span class="font-display font-bold text-xl text-slate-800 tracking-tight">Polycab</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="font-display text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mb-4">Featured Developments</h2>
+                    <p class="text-slate-500 font-light max-w-xl">Curated living spaces located in the prime sectors of Nagpur, designed for the modern lifestyle.</p>
+                </div>
+                <a href="#" class="group inline-flex items-center gap-2 text-sm font-medium text-slate-900 border-b border-slate-300 pb-1 hover:border-slate-900 transition-all">
+                    View All Projects
+                    <span class="iconify group-hover:translate-x-1 transition-transform" data-icon="lucide:arrow-right" data-width="16" data-stroke-width="1.5"></span>
+                </a>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="group relative bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm card-hover">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <div class="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur text-slate-900 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/50">
+                            Selling Fast
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Shiv Kailasa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-display text-2xl font-semibold text-slate-900 tracking-tight">Shiv Kailasa</h3>
+                                <p class="text-slate-500 text-sm mt-1 flex items-center gap-1">
+                                    <span class="iconify" data-icon="lucide:map-pin" data-width="14"></span>
+                                    Opp. AIIMS &amp; IIM, MIHAN
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-lg font-semibold text-slate-900">₹45L+</span>
+                                <span class="text-xs text-slate-400">Starting Price</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 font-light text-sm mb-6 line-clamp-2">
+                            A premium township offering luxury living with world-class amenities. 25+ acres of integrated development with lush greenery.
+                        </p>
+                        <div class="flex items-center gap-4 pt-6 border-t border-slate-50">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-slate-400 uppercase tracking-wider">Type</span>
+                                <span class="text-sm font-medium text-slate-700">2, 3, 4 BHK</span>
+                            </div>
+                            <div class="w-px h-8 bg-slate-100"></div>
+                            <div class="flex flex-col">
+                                <span class="text-xs text-slate-400 uppercase tracking-wider">Status</span>
+                                <span class="text-sm font-medium text-slate-700">Under Construction</span>
+                            </div>
+                            <button class="ml-auto w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-900 hover:text-white transition-colors">
+                                <span class="iconify" data-icon="lucide:arrow-up-right" data-width="20" data-stroke-width="1.5"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm card-hover">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                         <div class="absolute top-4 left-4 z-10 bg-slate-900/90 backdrop-blur text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                            Sold Out
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Shiv Brighton" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-display text-2xl font-semibold text-slate-900 tracking-tight">Shiv Brighton</h3>
+                                <p class="text-slate-500 text-sm mt-1 flex items-center gap-1">
+                                    <span class="iconify" data-icon="lucide:map-pin" data-width="14"></span>
+                                    Wardha Road, New Khapri
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-lg font-semibold text-slate-900">Sold Out</span>
+                                <span class="text-xs text-slate-400">Demand High</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 font-light text-sm mb-6 line-clamp-2">
+                            Ready-to-move spacious flats. A testament to our commitment to quality and timely delivery.
+                        </p>
+                        <div class="flex items-center gap-4 pt-6 border-t border-slate-50">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-slate-400 uppercase tracking-wider">Type</span>
+                                <span class="text-sm font-medium text-slate-700">2 &amp; 3 BHK</span>
+                            </div>
+                            <div class="w-px h-8 bg-slate-100"></div>
+                            <div class="flex flex-col">
+                                <span class="text-xs text-slate-400 uppercase tracking-wider">Status</span>
+                                <span class="text-sm font-medium text-slate-700">Delivered</span>
+                            </div>
+                            <button class="ml-auto w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-900 hover:text-white transition-colors">
+                                <span class="iconify" data-icon="lucide:image" data-width="20" data-stroke-width="1.5"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Stats BENTO GRID -->
+    <section id="about" class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Main Text -->
+                <div class="lg:col-span-8 bg-slate-50 rounded-3xl p-10 border border-slate-100">
+                    <span class="text-blue-600 font-medium text-sm mb-4 block">Our Philosophy</span>
+                    <h2 class="font-display text-3xl font-semibold text-slate-900 tracking-tight mb-6">Building beyond brick and mortar.</h2>
+                    <p class="text-slate-600 leading-relaxed mb-6 font-light">
+                        Om Shivam Buildcon Pvt. Ltd. is an ISO 9001:2015 certified company. We don't just build houses; we create ecosystems where families, businesses, and communities thrive.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-white p-2 rounded-lg border border-slate-100 shadow-sm text-blue-600">
+                                <span class="iconify" data-icon="lucide:check-circle-2" data-width="20" data-stroke-width="1.5"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-slate-900 text-sm">Transparency</h4>
+                                <p class="text-xs text-slate-500 mt-1">Clear documentation &amp; pricing.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="bg-white p-2 rounded-lg border border-slate-100 shadow-sm text-blue-600">
+                                <span class="iconify" data-icon="lucide:shield-check" data-width="20" data-stroke-width="1.5"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-slate-900 text-sm">Quality</h4>
+                                <p class="text-xs text-slate-500 mt-1">Premium materials used.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vertical Cards -->
+                <div class="lg:col-span-4 grid grid-rows-2 gap-6">
+                    <div class="bg-slate-900 rounded-3xl p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="iconify" data-icon="lucide:building" data-width="120"></span>
+                        </div>
+                        <h3 class="text-white font-display text-xl font-medium relative z-10">Business Verticals</h3>
+                        <ul class="mt-4 space-y-2 relative z-10 text-slate-400 text-sm">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Real Estate</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Hospitality</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Retail (Albamart)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-3xl p-8 flex flex-col justify-center border border-blue-100">
+                        <div class="flex items-center gap-4 mb-2">
+                             <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" alt="CEO">
+                             <div>
+                                 <p class="text-sm font-bold text-slate-900">CMD Message</p>
+                                 <p class="text-xs text-slate-500">Director</p>
+                             </div>
+                        </div>
+                        <p class="text-slate-600 italic text-sm">"We build with the promise of excellence and the foundation of trust."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="font-display text-3xl font-semibold text-slate-900 tracking-tight text-center mb-16">Stories from home</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                    </div>
+                    <p class="text-slate-600 font-light leading-relaxed mb-6">"Living in Shiv Kailasa has been a dream. The quality of construction is far superior to what we saw elsewhere in Nagpur."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-medium text-sm">RK</div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900">Rajesh Kumar</h4>
+                            <p class="text-xs text-slate-500">Resident, Shiv Kailasa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                    </div>
+                    <p class="text-slate-600 font-light leading-relaxed mb-6">"The location of Shiv Brighton is perfect. The team at OSBPL made the documentation process incredibly smooth."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-medium text-sm">PS</div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900">Priya Sharma</h4>
+                            <p class="text-xs text-slate-500">Resident, Shiv Brighton</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-8 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star" data-width="16" data-fill="currentColor"></span>
+                        <span class="iconify" data-icon="lucide:star-half" data-width="16" data-fill="currentColor"></span>
+                    </div>
+                    <p class="text-slate-600 font-light leading-relaxed mb-6">"As a business partner for their retail segment, I can vouch for their professional ethics and commitment."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-medium text-sm">AP</div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900">Amit Patel</h4>
+                            <p class="text-xs text-slate-500">Retail Partner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-slate-950 text-white pt-24 pb-12 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-blue-600/20 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 border-b border-slate-800 pb-20">
+                <div>
+                    <h2 class="font-display text-4xl font-semibold tracking-tight mb-6">Let's build your dream.</h2>
+                    <p class="text-slate-400 font-light text-lg mb-8 max-w-md">Schedule a site visit or get a callback from our sales team today.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400">
+                                <span class="iconify" data-icon="lucide:phone" data-width="18" data-stroke-width="1.5"></span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider">Call Us</p>
+                                <p class="text-white font-medium">+91 98XXX XXXXX</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400">
+                                <span class="iconify" data-icon="lucide:mail" data-width="18" data-stroke-width="1.5"></span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider">Email</p>
+                                <p class="text-white font-medium">info@osbpl.in</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400">
+                                <span class="iconify" data-icon="lucide:map-pin" data-width="18" data-stroke-width="1.5"></span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider">Head Office</p>
+                                <p class="text-white font-medium">Om Shivam Buildcon Pvt. Ltd., Nagpur</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Dark Form -->
+                <form class="space-y-4 bg-slate-900/50 p-8 rounded-3xl border border-slate-800 backdrop-blur-sm">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs text-slate-400 ml-1">First Name</label>
+                            <input type="text" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-700" placeholder="John">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs text-slate-400 ml-1">Last Name</label>
+                            <input type="text" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-700" placeholder="Doe">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs text-slate-400 ml-1">Phone Number</label>
+                        <input type="tel" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-700" placeholder="+91">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs text-slate-400 ml-1">Interest</label>
+                        <select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors appearance-none">
+                            <option>Shiv Kailasa (2/3/4 BHK)</option>
+                            <option>Commercial Space</option>
+                            <option>General Inquiry</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-white text-slate-900 font-semibold py-3.5 rounded-xl hover:bg-blue-50 transition-colors mt-2">
+                        Send Request
+                    </button>
+                </form>
+            </div>
+
+            <div class="pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="font-display font-bold text-xl tracking-tight">OSBPL</span>
+                    <span class="text-slate-600">|</span>
+                    <span class="text-sm text-slate-500">© 2023 Om Shivam Buildcon Pvt. Ltd.</span>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors">
+                        <span class="iconify" data-icon="lucide:facebook" data-width="20" data-stroke-width="1.5"></span>
+                    </a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors">
+                        <span class="iconify" data-icon="lucide:instagram" data-width="20" data-stroke-width="1.5"></span>
+                    </a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors">
+                        <span class="iconify" data-icon="lucide:linkedin" data-width="20" data-stroke-width="1.5"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body></html>
